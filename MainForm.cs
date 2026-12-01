@@ -14,10 +14,8 @@ namespace HospitalMaintenanceSystem
         private readonly List<MaintenanceJob> jobs = new List<MaintenanceJob>();
         private MaintenanceJob selectedJob;
 
-        private Panel screenHost;
         private System.Windows.Forms.Timer jobTimer;
         private DateTime timerStartedAt;
-        private TimeSpan elapsedBeforeCurrentRun = TimeSpan.Zero;
 
         private Label timerLabel;
         private TextBox notesBox;
@@ -326,7 +324,6 @@ namespace HospitalMaintenanceSystem
                     selectedJob.StartedAt = DateTime.Now;
 
                 selectedJob.Status = "In Progress";
-                elapsedBeforeCurrentRun = selectedJob.AccumulatedTime;
                 timerStartedAt = DateTime.Now;
                 ShowActiveJob();
             };
@@ -455,8 +452,9 @@ namespace HospitalMaintenanceSystem
             addPhoto.Click += (sender, e) => ChoosePhoto();
 
             Button submit = MakeButton("SUBMIT JOB", green, Color.White);
-            submit.SetBounds(450, 580, 270, 60);
-            submit.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            // Keep the action buttons beside the evidence area.
+            // Do not anchor them: this screen uses a fixed 1280 x 800 layout.
+            submit.SetBounds(500, 415, 260, 60);
             submit.Click += (sender, e) =>
             {
                 DialogResult answer = MessageBox.Show(
@@ -482,8 +480,7 @@ namespace HospitalMaintenanceSystem
 
             Button cancel = MakeButton("BACK TO ACTIVE JOB", Color.White, navy);
             cancel.FlatAppearance.BorderColor = Color.LightGray;
-            cancel.SetBounds(750, 580, 270, 60);
-            cancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            cancel.SetBounds(780, 415, 260, 60);
             cancel.Click += (sender, e) => ShowActiveJob();
 
             pagePanel.Controls.AddRange(new Control[]
@@ -679,15 +676,5 @@ namespace HospitalMaintenanceSystem
             Priority = priority;
             ReportedTime = reportedTime;
         }
-    
-            private void Form1_Load(object sender, EventArgs e)
-                {
-                    // Empty event handler retained for Designer compatibility.
-                }
-
-                private void label4_Click(object sender, EventArgs e)
-                {
-                    // Empty event handler retained for Designer compatibility.
-                }
-            }
+    }
 }
