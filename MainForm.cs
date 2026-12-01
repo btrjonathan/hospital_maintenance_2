@@ -33,9 +33,15 @@ namespace HospitalMaintenanceSystem
         {
             // We build the interface here, so InitializeComponent() is not needed.
             Text = "Hospital Maintenance System";
+
             StartPosition = FormStartPosition.CenterScreen;
-            Size = new Size(1280, 800);
-            MinimumSize = new Size(1000, 650);
+
+            ClientSize = new Size(1280, 800);
+
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+
+            MaximizeBox = false;
+
             BackColor = page;
             Font = new Font("Segoe UI", 11);
 
@@ -74,29 +80,52 @@ namespace HospitalMaintenanceSystem
         private void ShowLogin()
         {
             Panel pagePanel = CreatePage();
+
             Panel card = CreateCard(430, 480);
-            card.Location = new Point((ClientSize.Width - card.Width) / 2,
-                                      (ClientSize.Height - card.Height) / 2);
+
+            // Centre the login card relative to its actual container.
+            Action centerCard = () =>
+            {
+                card.Location = new Point(
+                    (pagePanel.ClientSize.Width - card.Width) / 2,
+                    (pagePanel.ClientSize.Height - card.Height) / 2
+                );
+            };
+
+            // Recalculate position whenever the window changes size.
+            pagePanel.Resize += (sender, e) =>
+            {
+                centerCard();
+            };
 
             Label icon = MakeLabel("✚", 34, navy, true);
             icon.TextAlign = ContentAlignment.MiddleCenter;
             icon.SetBounds(30, 28, 370, 55);
 
-            Label title = MakeLabel("HOSPITAL MAINTENANCE", 21, navy, true);
+            Label title = MakeLabel(
+                "HOSPITAL MAINTENANCE", 21, navy, true);
             title.TextAlign = ContentAlignment.MiddleCenter;
             title.SetBounds(25, 90, 380, 40);
 
-            Label subtitle = MakeLabel("Technician Portal", 11, Color.DimGray);
+            Label subtitle = MakeLabel(
+                "Technician Portal", 11, Color.DimGray);
             subtitle.TextAlign = ContentAlignment.MiddleCenter;
             subtitle.SetBounds(25, 132, 380, 28);
 
-            Label userLabel = MakeLabel("Username", 11, navy, true);
+            Label userLabel = MakeLabel(
+                "Username", 11, navy, true);
             userLabel.SetBounds(45, 190, 340, 25);
-            TextBox username = new TextBox { Font = new Font("Segoe UI", 13) };
+
+            TextBox username = new TextBox
+            {
+                Font = new Font("Segoe UI", 13)
+            };
             username.SetBounds(45, 218, 340, 42);
 
-            Label passLabel = MakeLabel("Password", 11, navy, true);
+            Label passLabel = MakeLabel(
+                "Password", 11, navy, true);
             passLabel.SetBounds(45, 275, 340, 25);
+
             TextBox password = new TextBox
             {
                 Font = new Font("Segoe UI", 13),
@@ -110,46 +139,58 @@ namespace HospitalMaintenanceSystem
                 AutoSize = true,
                 Location = new Point(45, 353)
             };
-            showPassword.CheckedChanged += (sender, e) =>
-                password.UseSystemPasswordChar = !showPassword.Checked;
 
-            Button login = MakeButton("LOGIN", blue, Color.White);
+            showPassword.CheckedChanged += (sender, e) =>
+            {
+                password.UseSystemPasswordChar =
+                    !showPassword.Checked;
+            };
+
+            Button login = MakeButton(
+                "LOGIN", blue, Color.White);
             login.SetBounds(45, 395, 340, 52);
+
             login.Click += (sender, e) =>
             {
                 if (string.IsNullOrWhiteSpace(username.Text) ||
                     string.IsNullOrWhiteSpace(password.Text))
                 {
-                    MessageBox.Show("Please enter both username and password.",
-                        "Missing information", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(
+                        "Please enter both username and password.");
                     return;
                 }
 
-                // Demonstration-only credentials for the assignment prototype.
-                if (username.Text.Trim() == "technician" && password.Text == "1234")
+                if (username.Text.Trim() == "technician" &&
+                    password.Text == "1234")
                 {
                     ShowDashboard();
                 }
                 else
                 {
-                    MessageBox.Show("Incorrect username or password.",
-                        "Login failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(
+                        "Incorrect username or password.");
                     password.Clear();
                     password.Focus();
                 }
             };
 
-            Label hint = MakeLabel("Demo login: technician  |  Password: 1234", 9, Color.Gray);
+            Label hint = MakeLabel(
+                "Demo login: technician | Password: 1234",
+                9, Color.Gray);
             hint.TextAlign = ContentAlignment.MiddleCenter;
             hint.SetBounds(25, 450, 380, 22);
 
             card.Controls.AddRange(new Control[]
             {
-                icon, title, subtitle, userLabel, username, passLabel,
-                password, showPassword, login, hint
+        icon, title, subtitle, userLabel, username,
+        passLabel, password, showPassword, login, hint
             });
 
             pagePanel.Controls.Add(card);
+
+            // Centre after the card has been added.
+            centerCard();
+
             SetScreen(pagePanel);
         }
 
