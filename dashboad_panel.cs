@@ -16,5 +16,10 @@ namespace hospital_maintenance_2
         {
             InitializeComponent();
         }
+
+        private void dashboad_panel_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
