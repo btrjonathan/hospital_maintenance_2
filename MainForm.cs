@@ -454,8 +454,8 @@ namespace HospitalMaintenanceSystem
             addPhoto.SetBounds(255, 450, 160, 48);
             addPhoto.Click += (sender, e) => ChoosePhoto();
 
-            Button submit = MakeButton("SUBMIT COMPLETED JOB", green, Color.White);
-            submit.SetBounds(750, 490, 270, 60);
+            Button submit = MakeButton("SUBMIT JOB", green, Color.White);
+            submit.SetBounds(450, 580, 270, 60);
             submit.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             submit.Click += (sender, e) =>
             {
@@ -482,7 +482,7 @@ namespace HospitalMaintenanceSystem
 
             Button cancel = MakeButton("BACK TO ACTIVE JOB", Color.White, navy);
             cancel.FlatAppearance.BorderColor = Color.LightGray;
-            cancel.SetBounds(750, 420, 270, 50);
+            cancel.SetBounds(750, 580, 270, 60);
             cancel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             cancel.Click += (sender, e) => ShowActiveJob();
 
