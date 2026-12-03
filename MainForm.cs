@@ -585,18 +585,19 @@ namespace HospitalMaintenanceSystem
             screen.BringToFront();
         }
 
+
         private void AddHeader(
-    Panel parent,
-    string heading,
-    string subheading,
-    Action backAction,
-    string buttonText = "BACK")
+            Panel parent,
+            string heading,
+            string subheading,
+            Action backAction,
+            string buttonText = "BACK")
         {
             Panel header = new Panel
             {
                 Location = new Point(0, 0),
-                Size = new Size(ClientSize.Width, 82),
-                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
+                Height = 82,
+                Dock = DockStyle.Top,
                 BackColor = Color.White
             };
 
@@ -608,14 +609,26 @@ namespace HospitalMaintenanceSystem
 
             Button back = MakeButton(buttonText, Color.White, navy);
             back.FlatAppearance.BorderColor = Color.LightGray;
-            back.SetBounds(Math.Max(750, ClientSize.Width - 150), 18, 100, 45);
+            back.Size = new Size(120, 45);
+
+            // Position button on the right side of the header
+            back.Location = new Point(
+                header.ClientSize.Width - 145, 18);
+
+            // Keep button aligned when header resizes
             back.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
             back.Click += (sender, e) => backAction();
 
-            header.Controls.AddRange(new Control[] { title, subtitle, back });
+            header.Controls.AddRange(new Control[]
+            {
+        title, subtitle, back
+            });
+
             parent.Controls.Add(header);
             header.BringToFront();
         }
+
 
         private void AddSummaryCard(Panel parent, string heading, string value, Color accent, int x)
         {
