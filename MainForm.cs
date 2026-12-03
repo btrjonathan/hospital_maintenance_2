@@ -23,6 +23,7 @@ namespace HospitalMaintenanceSystem
         private string selectedPhotoPath;
 
         private readonly Color navy = Color.FromArgb(24, 49, 83);
+        private readonly Color red = Color.FromArgb(255, 0, 0);
         private readonly Color blue = Color.FromArgb(40, 120, 208);
         private readonly Color page = Color.FromArgb(243, 245, 248);
         private readonly Color green = Color.FromArgb(38, 155, 105);
@@ -606,12 +607,12 @@ namespace HospitalMaintenanceSystem
             Label subtitle = MakeLabel(subheading, 10, Color.DimGray);
             subtitle.SetBounds(36, 44, 700, 22);
 
-            Button actionButton = MakeButton(buttonText, Color.White, navy);
+            Button actionButton = MakeButton(buttonText, Color.White, red);
             actionButton.Size = new Size(120, 45);
 
             // Force visible colors regardless of MakeButton's parameter order:
             // navy button, white text, so it stands out on the white header.
-            actionButton.BackColor = navy;
+            actionButton.BackColor = red;
             actionButton.ForeColor = Color.White;
             actionButton.FlatStyle = FlatStyle.Flat;
             actionButton.FlatAppearance.BorderSize = 0;
