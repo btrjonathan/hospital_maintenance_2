@@ -587,17 +587,16 @@ namespace HospitalMaintenanceSystem
 
 
         private void AddHeader(
-            Panel parent,
-            string heading,
-            string subheading,
-            Action backAction,
-            string buttonText = "BACK")
+    Panel parent,
+    string heading,
+    string subheading,
+    Action backAction,
+    string buttonText = "BACK")
         {
             Panel header = new Panel
             {
-                Location = new Point(0, 0),
-                Height = 82,
                 Dock = DockStyle.Top,
+                Height = 82,
                 BackColor = Color.White
             };
 
@@ -607,26 +606,55 @@ namespace HospitalMaintenanceSystem
             Label subtitle = MakeLabel(subheading, 10, Color.DimGray);
             subtitle.SetBounds(36, 44, 700, 22);
 
-            Button back = MakeButton(buttonText, Color.White, navy);
-            back.FlatAppearance.BorderColor = Color.LightGray;
-            back.Size = new Size(120, 45);
+            Button actionButton = MakeButton(buttonText, Color.White, navy);
+            actionButton.Size = new Size(120, 45);
 
-            // Position button on the right side of the header
-            back.Location = new Point(
-                header.ClientSize.Width - 145, 18);
+            // Force visible colors regardless of MakeButton's parameter order:
+            // navy button, white text, so it stands out on the white header.
+            actionButton.BackColor = navy;
+            actionButton.ForeColor = Color.White;
+            actionButton.FlatStyle = FlatStyle.Flat;
+            actionButton.FlatAppearance.BorderSize = 0;
+            actionButton.Visible = true;
 
-            // Keep button aligned when header resizes
-            back.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            // Keep the button pinned to the top-right when the header resizes.
+            actionButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 
-            back.Click += (sender, e) => backAction();
-
-            header.Controls.AddRange(new Control[]
+            actionButton.Click += (sender, e) =>
             {
-        title, subtitle, back
-            });
+                backAction?.Invoke();
+            };
+
+            // Keep the labels from stretching under the button.
+            title.AutoSize = false;
+            subtitle.AutoSize = false;
+
+            Action layoutHeader = () =>
+            {
+                int buttonLeft = header.ClientSize.Width - actionButton.Width - 30;
+                actionButton.Location = new Point(buttonLeft, 18);
+
+                // Labels stop 20px before the button (minimum width of 100).
+                int maxLabelWidth = Math.Max(100, buttonLeft - 20 - 35);
+                title.Width = maxLabelWidth;
+                subtitle.Width = maxLabelWidth;
+            };
+
+            header.Controls.Add(title);
+            header.Controls.Add(subtitle);
+            header.Controls.Add(actionButton);
+
+            header.Resize += (sender, e) => layoutHeader();
 
             parent.Controls.Add(header);
             header.BringToFront();
+
+            // Button is added last, so it is drawn behind the labels by default.
+            // Bring it to the front within the header.
+            actionButton.BringToFront();
+
+            // Run once now that the header is parented and has a real width.
+            layoutHeader();
         }
 
 
