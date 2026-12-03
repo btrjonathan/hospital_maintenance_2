@@ -206,6 +206,7 @@ namespace HospitalMaintenanceSystem
                 jobTimer.Stop();
                 selectedJob = null;
                 selectedPhotoPath = null;
+                timerLabel = null;
 
                 ShowLogin();
             }
@@ -363,7 +364,7 @@ namespace HospitalMaintenanceSystem
 
             Panel pagePanel = CreatePage();
             AddHeader(pagePanel, "ACTIVE MAINTENANCE", selectedJob.JobId,
-                () => ShowJobDetails());
+    () => ConfirmLeaveActiveJob());
 
             Label title = MakeLabel(selectedJob.Title, 22, navy, true);
             title.SetBounds(40, 120, 850, 42);
@@ -584,8 +585,12 @@ namespace HospitalMaintenanceSystem
             screen.BringToFront();
         }
 
-        private void AddHeader(Panel parent, string heading, string subheading,
-    Action backAction, string buttonText = "BACK")
+        private void AddHeader(
+    Panel parent,
+    string heading,
+    string subheading,
+    Action backAction,
+    string buttonText = "BACK")
         {
             Panel header = new Panel
             {
@@ -668,6 +673,26 @@ namespace HospitalMaintenanceSystem
         {
             return priority == "High" ? Color.Firebrick :
                    priority == "Medium" ? Color.DarkOrange : green;
+        }
+
+        private void ConfirmLeaveActiveJob()
+        {
+            DialogResult result = MessageBox.Show(
+                "The maintenance timer is currently running.\n\n" +
+                "Leaving this screen will stop the timer. Do you want to continue?",
+                "Confirm Exit",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                UpdateElapsedTime();
+                jobTimer.Stop();
+                timerLabel = null;
+
+                ShowJobDetails();
+            }
         }
     }
 
