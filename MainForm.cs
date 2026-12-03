@@ -192,11 +192,30 @@ namespace HospitalMaintenanceSystem
             SetScreen(pagePanel);
         }
 
+        private void Logout()
+        {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                jobTimer.Stop();
+                selectedJob = null;
+                selectedPhotoPath = null;
+
+                ShowLogin();
+            }
+        }
+
         private void ShowDashboard()
         {
             Panel pagePanel = CreatePage();
             AddHeader(pagePanel, "HOSPITAL MAINTENANCE", "Welcome, Technician",
-                () => ShowLogin());
+            () => Logout(), "LOG OUT");
 
             Label heading = MakeLabel("My Assigned Jobs", 23, navy, true);
             heading.SetBounds(35, 105, 700, 40);
@@ -565,7 +584,8 @@ namespace HospitalMaintenanceSystem
             screen.BringToFront();
         }
 
-        private void AddHeader(Panel parent, string heading, string subheading, Action backAction)
+        private void AddHeader(Panel parent, string heading, string subheading,
+    Action backAction, string buttonText = "BACK")
         {
             Panel header = new Panel
             {
@@ -581,7 +601,7 @@ namespace HospitalMaintenanceSystem
             Label subtitle = MakeLabel(subheading, 10, Color.DimGray);
             subtitle.SetBounds(36, 44, 700, 22);
 
-            Button back = MakeButton("BACK", Color.White, navy);
+            Button back = MakeButton(buttonText, Color.White, navy);
             back.FlatAppearance.BorderColor = Color.LightGray;
             back.SetBounds(Math.Max(750, ClientSize.Width - 150), 18, 100, 45);
             back.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -651,6 +671,7 @@ namespace HospitalMaintenanceSystem
         }
     }
 
+
     internal class MaintenanceJob
     {
         public string JobId { get; }
@@ -676,5 +697,6 @@ namespace HospitalMaintenanceSystem
             Priority = priority;
             ReportedTime = reportedTime;
         }
+
     }
 }
